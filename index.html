@@ -1,0 +1,255 @@
+import React, { useState } from 'react';
+import { Phone, Mail, MapPin, Globe, QrCode, Download, RotateCcw } from 'lucide-react';
+
+const BusinessCardTemplate = () => {
+  // State for editable fields
+  const [formData, setFormData] = useState({
+    name: "陳大文",
+    title: "資深移民顧問",
+    phone: "+852 1234 5678",
+    email: "info@gangtu.com",
+    address: "香港中環金融街8號國際金融中心二期",
+    website: "www.gangtu.com",
+    qrCodeUrl: "" // 新增：QR Code 圖片鏈接
+  });
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-100 p-8 font-sans flex flex-col items-center">
+      
+      <div className="max-w-4xl w-full">
+        <header className="mb-8 text-center">
+          <h1 className="text-3xl font-bold text-gray-800 mb-2">港途 Gang Tu 名片設計模版</h1>
+          <p className="text-gray-500">基於「方案一：金色橋樑」設計規範</p>
+        </header>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          
+          {/* Editor Panel */}
+          <div className="lg:col-span-4 bg-white p-6 rounded-xl shadow-sm h-fit">
+            <h2 className="text-lg font-bold text-gray-700 mb-4 border-b pb-2">編輯名片資訊</h2>
+            <div className="space-y-4">
+              <div>
+                <label className="block text-xs font-semibold text-gray-500 mb-1">姓名 (Name)</label>
+                <input 
+                  type="text" 
+                  name="name"
+                  value={formData.name}
+                  onChange={handleInputChange}
+                  className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-blue-900 focus:ring-1 focus:ring-blue-900"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-gray-500 mb-1">職稱 (Title)</label>
+                <input 
+                  type="text" 
+                  name="title"
+                  value={formData.title}
+                  onChange={handleInputChange}
+                  className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-blue-900 focus:ring-1 focus:ring-blue-900"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-gray-500 mb-1">電話 (Phone)</label>
+                <input 
+                  type="text" 
+                  name="phone"
+                  value={formData.phone}
+                  onChange={handleInputChange}
+                  className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-blue-900 focus:ring-1 focus:ring-blue-900"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-gray-500 mb-1">電郵 (Email)</label>
+                <input 
+                  type="text" 
+                  name="email"
+                  value={formData.email}
+                  onChange={handleInputChange}
+                  className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-blue-900 focus:ring-1 focus:ring-blue-900"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-gray-500 mb-1">地址 (Address)</label>
+                <input 
+                  type="text" 
+                  name="address"
+                  value={formData.address}
+                  onChange={handleInputChange}
+                  className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-blue-900 focus:ring-1 focus:ring-blue-900"
+                />
+              </div>
+               <div>
+                <label className="block text-xs font-semibold text-gray-500 mb-1">網址 (Website)</label>
+                <input 
+                  type="text" 
+                  name="website"
+                  value={formData.website}
+                  onChange={handleInputChange}
+                  className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:border-blue-900 focus:ring-1 focus:ring-blue-900"
+                />
+              </div>
+              {/* New QR Code Input */}
+              <div className="pt-2 border-t mt-2">
+                <label className="block text-xs font-semibold text-blue-800 mb-1">QR Code 圖片鏈接 (可選)</label>
+                <input 
+                  type="text" 
+                  name="qrCodeUrl"
+                  value={formData.qrCodeUrl}
+                  onChange={handleInputChange}
+                  placeholder="輸入圖片網址 (https://...)"
+                  className="w-full border border-blue-200 bg-blue-50 rounded px-3 py-2 text-sm focus:outline-none focus:border-blue-900 focus:ring-1 focus:ring-blue-900 placeholder-blue-300"
+                />
+                <p className="text-[10px] text-gray-400 mt-1">留空則顯示預設圖標</p>
+              </div>
+            </div>
+            
+            <div className="mt-6 p-4 bg-gray-50 rounded text-xs text-gray-600">
+               💡 提示：此為預覽模式，確認設計無誤後可導出圖片發送給印刷廠。
+            </div>
+          </div>
+
+          {/* Preview Panel */}
+          <div className="lg:col-span-8 flex flex-col items-center gap-8 justify-start pt-4">
+            
+            {/* Front Side */}
+            <div className="relative group perspective">
+               <div className="absolute -left-12 top-1/2 -translate-y-1/2 -rotate-90 text-gray-400 font-bold tracking-widest text-xs pointer-events-none">FRONT / 正面</div>
+               
+               {/* Business Card Container (90mm x 54mm aspect ratio approx 1.66) */}
+               <div className="w-[500px] h-[300px] bg-[#1e3a8a] rounded-xl shadow-2xl overflow-hidden relative flex flex-col items-center justify-center transition-transform hover:scale-[1.02]">
+                  
+                  {/* Subtle Background Pattern */}
+                  <div className="absolute inset-0 opacity-10">
+                     <svg width="100%" height="100%">
+                        <pattern id="pattern-circles" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+                          <circle cx="2" cy="2" r="1" fill="#fff" />
+                        </pattern>
+                        <rect x="0" y="0" width="100%" height="100%" fill="url(#pattern-circles)" />
+                     </svg>
+                  </div>
+
+                  {/* Logo Center */}
+                  <div className="z-10 flex flex-col items-center transform translate-y-2">
+                     <div className="w-28 h-28 relative mb-2">
+                        <svg viewBox="0 0 100 100" className="w-full h-full drop-shadow-lg">
+                           {/* White Outer Arch for Dark Mode */}
+                           <path d="M10,80 Q50,10 90,80" fill="none" stroke="#FFFFFF" strokeWidth="8" strokeLinecap="round" />
+                           {/* Gold Inner Arch */}
+                           <path d="M25,80 Q50,35 75,80" fill="none" stroke="#ca8a04" strokeWidth="6" strokeLinecap="round" />
+                        </svg>
+                     </div>
+                     <h1 className="text-5xl font-black text-white tracking-widest" style={{ fontFamily: '"Noto Sans TC", sans-serif' }}>
+                        港途
+                     </h1>
+                     <div className="flex items-center gap-3 mt-3 w-full justify-center">
+                        <div className="h-[1px] w-8 bg-[#ca8a04]"></div>
+                        <p className="text-sm font-bold text-[#ca8a04] tracking-[0.3em] uppercase">GANG TU</p>
+                        <div className="h-[1px] w-8 bg-[#ca8a04]"></div>
+                     </div>
+                  </div>
+                  
+                  {/* Bottom decorative bar */}
+                  <div className="absolute bottom-0 left-0 right-0 h-2 bg-[#ca8a04]"></div>
+               </div>
+            </div>
+
+            {/* Back Side */}
+            <div className="relative group">
+               <div className="absolute -left-12 top-1/2 -translate-y-1/2 -rotate-90 text-gray-400 font-bold tracking-widest text-xs pointer-events-none">BACK / 背面</div>
+
+               <div className="w-[500px] h-[300px] bg-white rounded-xl shadow-2xl overflow-hidden relative flex transition-transform hover:scale-[1.02]">
+                  
+                  {/* Left Decoration Stripe */}
+                  <div className="w-2 h-full bg-[#1e3a8a] absolute left-0 top-0"></div>
+                  
+                  {/* Main Content Area */}
+                  <div className="flex-1 p-10 pl-12 flex flex-col justify-between relative z-10">
+                     
+                     {/* Header: Name & Title */}
+                     <div>
+                        <div className="flex justify-between items-start">
+                           <div>
+                              <h2 className="text-3xl font-bold text-[#1e3a8a] mb-1" style={{ fontFamily: '"Noto Sans TC", sans-serif' }}>
+                                 {formData.name}
+                              </h2>
+                              <p className="text-[#ca8a04] font-medium tracking-wide uppercase text-sm">
+                                 {formData.title}
+                              </p>
+                           </div>
+                           {/* Small Logo Watermark */}
+                           <div className="w-12 h-12 opacity-100">
+                              <svg viewBox="0 0 100 100" className="w-full h-full">
+                                 <path d="M10,80 Q50,10 90,80" fill="none" stroke="#1e3a8a" strokeWidth="10" strokeLinecap="round" />
+                                 <path d="M25,80 Q50,35 75,80" fill="none" stroke="#ca8a04" strokeWidth="8" strokeLinecap="round" />
+                              </svg>
+                           </div>
+                        </div>
+                        <div className="w-16 h-1 bg-gray-100 mt-4"></div>
+                     </div>
+
+                     {/* Contact Info Grid */}
+                     <div className="grid grid-cols-2 gap-x-4 gap-y-3 mt-2">
+                        <div className="flex items-center gap-3">
+                           <div className="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center text-[#1e3a8a]">
+                              <Phone size={12} />
+                           </div>
+                           <span className="text-xs text-gray-600 font-medium">{formData.phone}</span>
+                        </div>
+                         <div className="flex items-center gap-3">
+                           <div className="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center text-[#1e3a8a]">
+                              <Mail size={12} />
+                           </div>
+                           <span className="text-xs text-gray-600 font-medium">{formData.email}</span>
+                        </div>
+                         <div className="flex items-center gap-3 col-span-2">
+                           <div className="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center text-[#1e3a8a] flex-shrink-0">
+                              <MapPin size={12} />
+                           </div>
+                           <span className="text-xs text-gray-600 font-medium">{formData.address}</span>
+                        </div>
+                         <div className="flex items-center gap-3 col-span-2">
+                           <div className="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center text-[#1e3a8a] flex-shrink-0">
+                              <Globe size={12} />
+                           </div>
+                           <span className="text-xs text-gray-600 font-medium">{formData.website}</span>
+                        </div>
+                     </div>
+
+                  </div>
+
+                  {/* QR Code Section (Bottom Right) */}
+                  <div className="absolute right-0 bottom-0 p-6 opacity-90">
+                     <div className="bg-white p-1 border border-gray-100 rounded shadow-sm w-[58px] h-[58px] flex items-center justify-center overflow-hidden">
+                        {formData.qrCodeUrl ? (
+                          <img src={formData.qrCodeUrl} alt="QR Code" className="w-full h-full object-cover" />
+                        ) : (
+                          <QrCode size={48} className="text-[#1e3a8a]" />
+                        )}
+                     </div>
+                  </div>
+
+                  {/* Background Watermark (Big Arch) */}
+                  <div className="absolute -right-10 -bottom-20 w-64 h-64 opacity-[0.03] pointer-events-none">
+                     <svg viewBox="0 0 100 100" className="w-full h-full">
+                        <path d="M10,80 Q50,10 90,80" fill="none" stroke="#000" strokeWidth="20" strokeLinecap="round" />
+                     </svg>
+                  </div>
+               </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default BusinessCardTemplate;
